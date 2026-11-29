@@ -430,16 +430,25 @@ export async function getChiffres() {
 // ── Bons plans & services ────────────────────────────────────────────────────
 
 export async function getServices() {
+  const today = new Date().toISOString().split('T')[0];
   const entries = await reader.collections.services.all();
   return entries
+    // Ventes terminées au moment du build ; celles qui expirent ensuite sont
+    // masquées dans le navigateur (voir services.astro).
+    .filter(({ entry }) => !entry.dateFin || entry.dateFin >= today)
     .map(({ slug, entry }) => ({
       slug,
       title: entry.title,
       type: entry.type,
+      image: clean(entry.image),
       icone: clean(entry.icone),
       proposePar: clean(entry.proposePar),
       description: clean(entry.description),
+      dateDebut: clean(entry.dateDebut),
+      dateFin: clean(entry.dateFin),
       lien: clean(entry.lien),
+      lienLabel: clean(entry.lienLabel),
+      contact: clean(entry.contact),
       order: entry.order ?? 0,
     }))
     .sort((a, b) => a.order - b.order);
