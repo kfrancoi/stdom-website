@@ -41,10 +41,14 @@ function periode(debut?: string, fin?: string) {
     <section id={id} class:list={['py-16', i % 2 === 0 ? 'bg-white' : 'bg-gray-50']}>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold text-unit-dark mb-8">{titre}</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Ventes : une carte pleine largeur par vente, leurs textes étant longs -->
+        <div class:list={['grid', id === 'ventes' ? 'gap-6' : 'gap-5 sm:grid-cols-2 lg:grid-cols-3']}>
           {items.map((item) => (
             <article
-              class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col"
+              class:list={[
+                'bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col',
+                id === 'ventes' && 'sm:flex-row',
+              ]}
               data-fin={item.type === 'vente' ? item.dateFin : undefined}
             >
               {item.image && (
@@ -54,14 +58,17 @@ function periode(debut?: string, fin?: string) {
                   width={800}
                   height={450}
                   widths={[400, 800]}
-                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                  sizes={id === 'ventes' ? '(min-width: 640px) 40vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw'}
                   quality={72}
-                  class="w-full aspect-video object-cover"
+                  class:list={[
+                    'w-full aspect-video object-cover',
+                    id === 'ventes' && 'sm:w-2/5 sm:shrink-0 sm:h-auto sm:aspect-auto',
+                  ]}
                   loading="lazy"
                   onerror="this.style.display='none'"
                 />
               )}
-              <div class="p-6 flex flex-col flex-1">
+              <div class:list={['p-6 flex flex-col flex-1', id === 'ventes' && 'sm:p-8 max-w-3xl']}>
                 {!item.image && item.icone && <span class="text-4xl mb-3" aria-hidden="true">{item.icone}</span>}
                 <h3 class="text-lg font-bold text-unit-dark">{item.title}</h3>
                 {item.proposePar && (
