@@ -152,6 +152,8 @@ Tous les éditeurs travaillent sur la même copie du site. Toutes les modificati
 | Documents → **Téléchargements** | PDF à télécharger (fiche santé, autorisations, outils…). Catégories *Fiche santé*, *Autorisations* et *Droit à l'image* : rubrique « Documents à remplir », dans la colonne de l'unité choisie | `/documents` |
 | Documents → **Chartes** | Les 3 chartes (scoutisme, totémisation, chef) | `/documents`, `/chartes/<nom>` |
 | Documents → **Liens utiles** | Liens externes classés par catégorie | `/documents` |
+| Bons plans & services → **Ventes & services** | Ventes à durée limitée (« Ventes en cours ») et services de l'année : photo, section, description, dates, lien de commande, email de contact | `/services` |
+| Bons plans & services → **Page Bons plans & services** | Titre, introduction et texte libre de la page | `/services` |
 
 ### Ajouter un éditeur
 
@@ -186,6 +188,15 @@ Les pages de section ne proposent pas d'e-mail d'inscription : leur bouton « S'
 
 *Keystatic → Actualités → Infos flash.* Renseigner un titre, un message, et idéalement **« Afficher jusqu'au »** pour que l'annonce disparaisse d'elle-même (voir l'[avertissement sur les dates](#les-contenus-dépendant-de-la-date-ne-se-rafraîchissent-quau-déploiement)).
 
+### Publier une vente ou un service
+
+*Keystatic → Bons plans & services → Ventes & services → Create.*
+
+- **Vente** (type « Vente (durée limitée) ») : affichée dans « Ventes en cours ». Renseigner la section dans « Proposé par », une photo, la description, les dates, le lien vers le formulaire de commande (bouton « Commander » par défaut) et l'email du staff. La vente **disparaît d'elle-même le lendemain de son dernier jour**, sans redéploiement ; sans dernier jour, elle reste affichée jusqu'à sa suppression.
+- **Service** (type « Service de l'année ») : affiché dans « Les services de l'année ». Mêmes champs, sans les dates. Sans photo, l'icône émoji est affichée.
+
+Pour la publicité d'une vente, renvoyer vers `https://stdom.be/services#ventes`.
+
 ### Ajouter un document à télécharger
 
 *Keystatic → Documents → Téléchargements → Create.* Choisir la catégorie et envoyer le PDF. Il est publié dans `public/documents/`. Les catégories *Fiche santé*, *Autorisations* et *Droit à l'image* alimentent la rubrique « Documents à remplir » (menu Pratique), dans la colonne de l'unité choisie (« Les deux unités » : dans les deux colonnes).
@@ -211,6 +222,8 @@ Les pages publiques sont générées **au moment du build**. Conséquence :
 - la liste « **Prochains événements** » de l'accueil est calculée à la date du dernier build ;
 - une **info flash** arrivée à expiration reste affichée tant que le site n'a pas été reconstruit ;
 - le grisage des événements passés dans `/calendrier` suit le même principe.
+
+Exception : les **ventes** terminées sont aussi retirées dans le navigateur du visiteur, et disparaissent donc à temps même sans nouveau build.
 
 Tant que quelqu'un édite régulièrement, tout est à jour. En période calme, **forcer un nouveau déploiement** : Vercel → projet → *Deployments* → menu `⋯` du dernier déploiement → **Redeploy**.
 *(Amélioration possible : un « Deploy Hook » Vercel déclenché chaque nuit par un planificateur gratuit pour automatiser cela.)*

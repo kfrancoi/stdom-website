@@ -339,9 +339,9 @@ export default config({
       },
     }),
 
-    // ── Bons plans & services (Horizons, Pionniers…) ────────────────────────
+    // ── Ventes en cours & services de l'année (proposés par les sections) ───
     services: collection({
-      label: 'Services & bons plans',
+      label: 'Ventes & services',
       slugField: 'title',
       path: 'src/content/services/*',
       format: { data: 'json' },
@@ -350,15 +350,28 @@ export default config({
         type: fields.select({
           label: 'Type',
           options: [
-            { label: 'Service proposé par les jeunes', value: 'service' },
-            { label: 'Bon plan', value: 'bon-plan' },
+            { label: "Service de l'année", value: 'service' },
+            { label: 'Vente (durée limitée)', value: 'vente' },
           ],
           defaultValue: 'service',
         }),
-        icone: fields.text({ label: 'Icône (un émoji, ex : 🌱)' }),
-        proposePar: fields.text({ label: 'Proposé par (ex : Horizons & Pionniers)' }),
+        image: fields.image({
+          label: 'Photo (optionnelle, remplace l’icône)',
+          directory: 'public/images/services',
+          publicPath: '/images/services/',
+        }),
+        icone: fields.text({ label: 'Icône si pas de photo (un émoji, ex : 🌱)' }),
+        proposePar: fields.text({ label: 'Proposé par (ex : Guidhos Himalaya)' }),
         description: fields.text({ label: 'Description', multiline: true }),
-        lien: fields.url({ label: 'Lien (optionnel)' }),
+        dateDebut: fields.date({ label: 'Vente : premier jour (optionnel)' }),
+        dateFin: fields.date({
+          label: 'Vente : dernier jour (la vente disparaît du site le lendemain ; vide = toujours affichée)',
+        }),
+        lien: fields.url({ label: 'Lien (ex : formulaire de commande)' }),
+        lienLabel: fields.text({
+          label: 'Texte du bouton (vide = « Commander » pour une vente, « En savoir plus » sinon)',
+        }),
+        contact: fields.text({ label: 'Email de contact (affiché sur le site)' }),
         order: fields.integer({ label: "Ordre d'affichage", defaultValue: 0 }),
       },
     }),
