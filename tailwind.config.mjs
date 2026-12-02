@@ -15,11 +15,10 @@ export default {
         // Identité commune de l'unité (logo)
         'unit-gold': '#F5B800',
         'unit-dark': '#1A1A1A',
-        // 67ème Guides (foulard vert & mauve)
+        // 67ème Guides (foulard vert & bordeaux)
         'guide-green': '#2E7D52',
         'guide-green-light': '#4CAF7D',
-        'guide-purple': '#7B3F8C',
-        'guide-purple-light': '#A05BB5',
+        'guide-bordeaux': '#8C2F39',
         // 106ème Scouts (foulard noir & blanc)
         'scout-black': '#1A1A1A',
         'scout-white': '#F8F8F8',

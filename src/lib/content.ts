@@ -79,7 +79,7 @@ export const categoryConfig: Record<
 > = {
   reunion: { label: 'Réunion', color: 'text-guide-green', bg: 'bg-guide-green' },
   camp: { label: 'Camp', color: 'text-accent', bg: 'bg-accent' },
-  'we-section': { label: 'WE de section', color: 'text-guide-purple', bg: 'bg-guide-purple' },
+  'we-section': { label: 'WE de section', color: 'text-purple-700', bg: 'bg-purple-700' },
   'we-unite': { label: "WE d'unités", color: 'text-unit-gold', bg: 'bg-unit-gold' },
   formation: { label: 'Formation', color: 'text-blue-600', bg: 'bg-blue-600' },
   ferie: { label: 'Jour férié', color: 'text-gray-500', bg: 'bg-gray-400' },
@@ -89,9 +89,9 @@ export const categoryConfig: Record<
 
 // Couleurs des sections, dérivées du type (présentation → code)
 const sectionColors: Record<string, { color: string; accentColor: string }> = {
-  lutins: { color: 'guide-green', accentColor: 'guide-purple' },
-  guides: { color: 'guide-purple', accentColor: 'guide-green' },
-  horizons: { color: 'guide-green', accentColor: 'guide-purple' },
+  lutins: { color: 'guide-green', accentColor: 'guide-bordeaux' },
+  guides: { color: 'guide-bordeaux', accentColor: 'guide-green' },
+  horizons: { color: 'guide-green', accentColor: 'guide-bordeaux' },
   baladins: { color: 'accent', accentColor: 'unit-gold' },
   louveteaux: { color: 'accent', accentColor: 'unit-gold' },
   eclaireurs: { color: 'accent', accentColor: 'unit-gold' },

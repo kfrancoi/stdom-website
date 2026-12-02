@@ -10,7 +10,7 @@ const { unite } = Astro.props;
 
 const badges: Record<Unite, { label: string; class: string }> = {
   both: { label: '67ème & 106ème', class: 'bg-unit-gold/15 text-amber-800' },
-  '67': { label: '67ème Guide', class: 'bg-guide-purple/10 text-guide-purple' },
+  '67': { label: '67ème Guide', class: 'bg-guide-bordeaux/10 text-guide-bordeaux' },
   '106': { label: '106ème Scout', class: 'bg-gray-100 text-gray-700' },
 };
 const badge = badges[unite] ?? badges.both;

@@ -8,7 +8,7 @@ const allDocuments = await getDocuments();
 const adminDocs = allDocuments.filter((d) => adminDocCategories.includes(d.categorie));
 const documents = allDocuments.filter((d) => !adminDocCategories.includes(d.categorie));
 const colonnesUnites = [
-  { unite: '67', label: '67ème Unité Guide', accent: 'text-guide-purple', border: 'border-guide-purple/20', bg: 'bg-guide-purple/5' },
+  { unite: '67', label: '67ème Unité Guide', accent: 'text-guide-bordeaux', border: 'border-guide-bordeaux/20', bg: 'bg-guide-bordeaux/5' },
   { unite: '106', label: '106ème Unité Scoute', accent: 'text-unit-dark', border: 'border-gray-200', bg: 'bg-gray-50' },
 ].map((c) => ({ ...c, docs: adminDocs.filter((d) => d.unite === c.unite || d.unite === 'both') }));
 
