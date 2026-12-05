@@ -300,12 +300,12 @@ Si l'éditeur est arrêté (plantage, limite de dépense, panne Railway), **le s
 
 | Type | Nom | Valeur | Proxy Cloudflare | Rôle |
 |---|---|---|---|---|
-| `A` | `stdom.be` (racine) | `76.76.21.21` | Désactivé (*DNS only*) | Site principal sur Vercel |
-| `CNAME` | `www` | `cname.vercel-dns.com` | Désactivé (*DNS only*) | `www.stdom.be` (redirigé vers `stdom.be`) |
-| `CNAME` | `<section>` | `cname.vercel-dns.com` | Désactivé (*DNS only*) | Un par sous-domaine de section (voir [section 9](#9-sous-domaines-des-sections)) |
+| `A` | `stdom.be` (racine) | `64.29.17.65` et `216.198.79.65` (deux enregistrements) | Désactivé (*DNS only*) | Site principal sur Vercel |
+| `CNAME` | `www` | `9e17301c23239385.vercel-dns-017.com` | Désactivé (*DNS only*) | `www.stdom.be` (redirigé vers `stdom.be`) |
+| `CNAME` | `<section>` | `9e17301c23239385.vercel-dns-017.com` | Désactivé (*DNS only*) | Un par sous-domaine de section (voir [section 9](#9-sous-domaines-des-sections)) |
 | `CNAME` | `edition` | *créé automatiquement par le tunnel* | **Activé** | Éditeur (ne pas modifier à la main) |
 
-> **Les valeurs Vercel ci-dessus sont les valeurs standard.** Elles peuvent évoluer : en cas de doute, **la référence est toujours Vercel → projet → Settings → Domains**, qui affiche les enregistrements exacts à créer et indique si le domaine est correctement configuré. Garder le proxy Cloudflare **désactivé** sur les enregistrements Vercel : c'est Vercel qui gère le certificat HTTPS et le cache.
+> **Les valeurs Vercel ci-dessus sont celles que Vercel affichait pour ce projet en décembre 2026.** Dans Cloudflare, saisir la cible sans point final ; dans un fichier d’import, la terminer par un point (`….vercel-dns-017.com.`), sinon Cloudflare y ajoute `.stdom.be`. Elles peuvent évoluer : en cas de doute, **la référence est toujours Vercel → projet → Settings → Domains**, qui affiche les enregistrements exacts à créer et indique si le domaine est correctement configuré. Garder le proxy Cloudflare **désactivé** sur les enregistrements Vercel : c'est Vercel qui gère le certificat HTTPS et le cache.
 
 > ⚠️ **Ne supprimez ni ne modifiez jamais les enregistrements `MX`, `TXT` (SPF, DKIM, DMARC) ou `CNAME` liés au mail** : ils font fonctionner les adresses `@stdom.be`. Pour changer le site, on ne touche qu'aux enregistrements `A` de la racine et aux `CNAME` des sous-domaines.
 
@@ -347,7 +347,7 @@ Créer une section dans Keystatic **ne crée pas son sous-domaine**. Trois étap
 
 1. **`vercel.json`** : ajouter le *slug* dans la liste de la bonne unité (règle 67ème ou 106ème), puis commit/push
 2. **Vercel** → projet → *Settings* → *Domains* → **Add** → `<slug>.stdom.be`
-3. **Cloudflare** → `stdom.be` → DNS → ajouter un `CNAME` : nom `<slug>`, valeur `cname.vercel-dns.com`, proxy **désactivé** (*DNS only*)
+3. **Cloudflare** → `stdom.be` → DNS → ajouter un `CNAME` : nom `<slug>`, valeur `9e17301c23239385.vercel-dns-017.com` (la cible affichée par Vercel pour ce domaine), proxy **désactivé** (*DNS only*)
 
 Si l'une des trois étapes manque, le sous-domaine ne fonctionne pas : sans l'étape 1 il n'y a pas de redirection, sans l'étape 2 Vercel refuse la requête, sans l'étape 3 l'adresse n'existe pas dans le DNS.
 
