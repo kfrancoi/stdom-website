@@ -1,8 +1,8 @@
 {
-  "title": "24h Vélo Guides",
+  "title": "24h Vélo",
   "date": "2027-03-20",
   "endDate": "2027-03-21",
   "category": "special",
-  "unit": "67",
-  "description": "Participation de la compagnie de Guides aux 24h Vélo."
+  "unit": "both",
+  "description": "Participation des Guides (67ème) et des Scouts (106ème) aux 24h Vélo."
 }

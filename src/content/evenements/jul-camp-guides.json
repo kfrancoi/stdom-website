@@ -1,8 +1,8 @@
 {
-  "title": "Camp Guides",
+  "title": "Camp Guides / Camp Scouts",
   "date": "2027-07-14",
   "endDate": "2027-07-28",
   "category": "camp",
-  "unit": "67",
-  "description": "Grand camp de la compagnie de Guides."
+  "unit": "both",
+  "description": "Grand camp de la compagnie de Guides (67ème) et des Scouts (106ème)."
 }

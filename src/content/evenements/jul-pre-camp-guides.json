@@ -1,8 +1,8 @@
 {
-  "title": "Pré-camp Guides",
+  "title": "Pré-camp Guides / Pré-camp Scouts",
   "date": "2027-07-12",
   "endDate": "2027-07-13",
   "category": "camp",
-  "unit": "67",
-  "description": "Départ du pré-camp de la compagnie de Guides."
+  "unit": "both",
+  "description": "Pré-camp de la compagnie de Guides (67ème) et des Scouts (106ème)."
 }

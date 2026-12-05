@@ -1,8 +1,8 @@
 {
-  "title": "WE Lutins",
+  "title": "WE Lutins / WE de sections",
   "date": "2027-03-12",
   "endDate": "2027-03-14",
   "category": "we-section",
-  "unit": "67",
-  "description": "Week-end de la ronde des Lutins."
+  "unit": "both",
+  "description": "67ème : week-end de la ronde des Lutins. 106ème : week-end de sections."
 }

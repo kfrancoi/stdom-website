@@ -1,8 +1,8 @@
 {
-  "title": "Pré-camp Lutins",
+  "title": "Pré-camp Lutins / Pré-camp Louveteaux",
   "date": "2027-07-16",
   "endDate": null,
   "category": "camp",
-  "unit": "67",
-  "description": "Pré-camp de la ronde des Lutins."
+  "unit": "both",
+  "description": "Pré-camp de la ronde des Lutins (67ème) et des Louveteaux (106ème)."
 }
