@@ -181,8 +181,8 @@ const isEmpty =
         <h2 class="text-2xl font-bold text-unit-dark mb-6">Où placer les insignes ?</h2>
         <div class="grid sm:grid-cols-2 gap-6">
           {placement.map((p) => (
-            <figure data-unite={p.unite} class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-              {p.image && <img src={p.image} alt={`Placement des insignes : ${p.titre}`} class="w-full bg-gray-50 object-contain max-h-96" loading="lazy" />}
+            <figure data-unite={p.unite} class:list={['bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden', p.pleineLargeur && 'sm:col-span-2']}>
+              {p.image && <img src={p.image} alt={`Placement des insignes : ${p.titre}`} class:list={['w-full bg-gray-50 object-contain', p.pleineLargeur ? 'max-h-[52rem]' : 'max-h-96']} loading="lazy" />}
               <figcaption class="p-5">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <span class="font-semibold text-unit-dark">{p.titre}</span>

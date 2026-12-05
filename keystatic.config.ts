@@ -660,6 +660,10 @@ export default config({
               publicPath: '/images/uniforme/',
             }),
             texte: fields.text({ label: 'Explication', multiline: true }),
+            pleineLargeur: fields.checkbox({
+              label: 'Afficher en pleine largeur',
+              description: "Pour une image détaillée (affiche A4…) qui doit rester lisible.",
+            }),
           }),
           {
             label: 'Placement des insignes',

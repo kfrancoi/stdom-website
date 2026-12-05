@@ -370,6 +370,7 @@ export async function getUniforme() {
       unite: p.unite as Unite,
       image: clean(p.image),
       texte: clean(p.texte),
+      pleineLargeur: p.pleineLargeur,
     })),
   };
 }
