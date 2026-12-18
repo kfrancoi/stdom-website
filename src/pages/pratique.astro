@@ -8,58 +8,12 @@ const inscriptions = await getInscriptions();
 const CtaTag = inscriptions.open ? 'a' : 'span';
 const ctaState = inscriptions.open ? 'shadow-md' : 'opacity-40 cursor-not-allowed select-none';
 
-const faq = [
-  {
-    q: "À quel âge mon enfant peut-il rejoindre les scouts ou guides ?",
-    a: "À la 106ème, les Baladins accueillent les enfants dès 6 ans. Pour la 67ème, les Lutins commencent à 8 ans. Les sections vont jusqu'à 17 ans pour les Pionniers et Guides Horizons."
-  },
-  {
-    q: "Mon fils peut-il aller dans les guides (67ème) ?",
-    a: "La 67ème est une unité exclusivement féminine (Guides Catholiques de Belgique). Les garçons sont accueillis à la 106ème, sauf pour les Baladins (6–8 ans) qui sont mixtes."
-  },
-  {
-    q: "Quelle est la fréquence des réunions ?",
-    a: "Les réunions ont lieu en général le dimanche matin (environ 2h30), avec un week-end de section par trimestre et un grand camp en juillet."
-  },
-  {
-    q: "Que se passe-t-il lors du camp ?",
-    a: "Chaque section organise un grand camp en juillet (1 à 2 semaines). Les enfants vivent en pleine nature, sous tentes, coupés des écrans. C'est le moment fort de l'année scoute !"
-  },
-  {
-    q: "Mon enfant n'a jamais fait de scoutisme. Est-ce un problème ?",
-    a: "Pas du tout ! Nos sections accueillent volontiers les débutants. Les animateurs veillent à l'intégration de chaque nouveau membre dans la bonne humeur."
-  },
-  {
-    q: "Comment se déroule l'inscription ?",
-    a: "Envoyez un e-mail à inscriptions67@stdom.be (pour les guides) ou inscriptions106@stdom.be (pour les scouts). Vous serez recontacté·e rapidement pour finaliser l'inscription."
-  },
-  {
-    q: "Y a-t-il une cotisation annuelle ?",
-    a: "Oui, une cotisation annuelle est demandée pour couvrir l'affiliation aux fédérations (assurance incluse), les frais de fonctionnement et une partie du matériel. Les montants, par unité et par section, sont détaillés sur la page Cotisations & assurances. Une attestation vous sera ensuite envoyée pour obtenir un remboursement auprès de votre mutuelle."
-  },
-  {
-    q: "Mon enfant a des besoins spécifiques (allergie, régime, etc.). Comment le signaler ?",
-    a: "Toutes ces informations peuvent être communiquées lors de l'inscription ou directement à l'équipe d'animateurs de la section. Nous veillons à l'adaptation pour chaque enfant."
-  },
-  {
-    q: "Puis-je visiter les locaux avant d'inscrire mon enfant ?",
-    a: "Absolument ! Contactez-nous pour convenir d'une visite lors d'une réunion. Votre enfant pourra aussi essayer une séance avant de s'engager."
-  },
-];
-
 // Pages pratiques à consulter une fois l'inscription faite
 const suite = [
   { href: '/pratique/cotisations', icon: '💶', title: 'Cotisations & assurances', desc: 'Ce que couvre la cotisation et l\'assurance, et le coût du camp.' },
   { href: '/pratique/uniforme', icon: '🧣', title: 'Uniforme', desc: 'De quoi il se compose, où l\'acheter et comment placer les insignes.' },
   { href: '/documents#a-remplir', icon: '📝', title: 'Documents à remplir', desc: 'Fiche santé, autorisation parentale et droit à l\'image.' },
   { href: '/activites', icon: '🏕️', title: 'Activités', desc: 'Réunions, week-ends, grand camp et temps forts de l\'année.' },
-];
-
-const inscriptionSteps = [
-  { n: '1', title: 'Choisir la section', desc: 'Consultez la page Sections pour trouver celle adaptée à l\'âge de votre enfant.' },
-  { n: '2', title: 'Envoyer un e-mail', desc: 'Écrivez à inscriptions67@stdom.be ou inscriptions106@stdom.be en précisant le prénom, l\'âge et la section souhaitée.' },
-  { n: '3', title: 'Rencontrer les chefs', desc: 'Les animateurs vous recontactent pour vous accueillir lors d\'une réunion découverte.' },
-  { n: '4', title: 'Officialiser', desc: 'Complétion du formulaire d\'inscription officiel et paiement de la cotisation annuelle.' },
 ];
 ---
 
@@ -87,17 +41,17 @@ const inscriptionSteps = [
         <!-- Inscription -->
         <section id="inscription">
           <h2 class="text-2xl font-bold text-unit-dark mb-2">Comment s'inscrire ?</h2>
-          <p class="text-gray-500 mb-8">L'inscription se fait en 4 étapes simples.</p>
+          <p class="text-gray-500 mb-8">L'inscription se fait en {inscriptions.etapes.length} étapes simples.</p>
 
           <div class="space-y-4">
-            {inscriptionSteps.map(({ n, title, desc }) => (
+            {inscriptions.etapes.map(({ titre, description }, i) => (
               <div class="flex gap-4 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm">
                 <div class="w-10 h-10 rounded-full bg-accent text-white font-bold text-lg flex items-center justify-center shrink-0">
-                  {n}
+                  {i + 1}
                 </div>
                 <div>
-                  <h3 class="font-semibold text-unit-dark">{title}</h3>
-                  <p class="text-sm text-gray-500 mt-1 leading-relaxed">{desc}</p>
+                  <h3 class="font-semibold text-unit-dark">{titre}</h3>
+                  <p class="text-sm text-gray-500 mt-1 leading-relaxed whitespace-pre-line">{description}</p>
                 </div>
               </div>
             ))}
@@ -193,13 +147,13 @@ const inscriptionSteps = [
         <section id="faq">
           <h2 class="text-2xl font-bold text-unit-dark mb-6">Questions fréquentes</h2>
           <div class="space-y-3" id="faq-list">
-            {faq.map((item, i) => (
+            {inscriptions.faq.map((item, i) => (
               <div class="rounded-2xl border border-gray-100 overflow-hidden">
                 <button
                   class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-white hover:bg-gray-50 transition-colors faq-trigger"
                   data-index={i}
                 >
-                  <span class="font-medium text-unit-dark text-sm">{item.q}</span>
+                  <span class="font-medium text-unit-dark text-sm">{item.question}</span>
                   <svg
                     class="w-5 h-5 text-gray-400 shrink-0 transition-transform faq-icon"
                     fill="none"
@@ -210,7 +164,7 @@ const inscriptionSteps = [
                   </svg>
                 </button>
                 <div class="hidden px-5 pb-4 bg-white border-t border-gray-50 faq-answer">
-                  <p class="text-sm text-gray-600 leading-relaxed">{item.a}</p>
+                  <p class="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{item.reponse}</p>
                 </div>
               </div>
             ))}

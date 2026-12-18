@@ -469,6 +469,26 @@ export default config({
           label: "Message d'information (affiché au-dessus des boutons, vide = aucun message)",
           multiline: true,
         }),
+        etapes: fields.array(
+          fields.object({
+            titre: fields.text({ label: 'Titre', validation: { isRequired: true } }),
+            description: fields.text({ label: 'Description', multiline: true }),
+          }),
+          {
+            label: "Étapes d'inscription (numérotées dans l'ordre de la liste)",
+            itemLabel: (props) => props.fields.titre.value || 'Étape',
+          }
+        ),
+        faq: fields.array(
+          fields.object({
+            question: fields.text({ label: 'Question', validation: { isRequired: true } }),
+            reponse: fields.text({ label: 'Réponse', multiline: true }),
+          }),
+          {
+            label: 'Questions fréquentes',
+            itemLabel: (props) => props.fields.question.value || 'Question',
+          }
+        ),
       },
     }),
 

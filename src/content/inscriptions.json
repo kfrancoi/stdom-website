@@ -1,4 +1,60 @@
 {
   "open": false,
-  "message": "Les inscriptions sont actuellement fermées. Elles n'ouvriront qu'au printemps."
+  "message": "Les inscriptions sont actuellement fermées. Elles n'ouvriront qu'au printemps.",
+  "etapes": [
+    {
+      "titre": "Choisir la section",
+      "description": "Consultez la page Sections pour trouver celle adaptée à l'âge de votre enfant."
+    },
+    {
+      "titre": "Envoyer un e-mail",
+      "description": "Écrivez à inscriptions67@stdom.be ou inscriptions106@stdom.be en précisant le prénom, l'âge et la section souhaitée."
+    },
+    {
+      "titre": "Rencontrer les chefs",
+      "description": "Les animateurs vous recontactent pour vous accueillir lors d'une réunion découverte."
+    },
+    {
+      "titre": "Officialiser",
+      "description": "Complétion du formulaire d'inscription officiel et paiement de la cotisation annuelle."
+    }
+  ],
+  "faq": [
+    {
+      "question": "À quel âge mon enfant peut-il rejoindre les scouts ou guides ?",
+      "reponse": "À la 106ème, les Baladins accueillent les enfants dès 6 ans. Pour la 67ème, les Lutins commencent à 8 ans. Les sections vont jusqu'à 17 ans pour les Pionniers et Guides Horizons."
+    },
+    {
+      "question": "Mon fils peut-il aller dans les guides (67ème) ?",
+      "reponse": "La 67ème est une unité exclusivement féminine (Guides Catholiques de Belgique). Les garçons sont accueillis à la 106ème, sauf pour les Baladins (6–8 ans) qui sont mixtes."
+    },
+    {
+      "question": "Quelle est la fréquence des réunions ?",
+      "reponse": "Les réunions ont lieu en général le dimanche matin (environ 2h30), avec un week-end de section par trimestre et un grand camp en juillet."
+    },
+    {
+      "question": "Que se passe-t-il lors du camp ?",
+      "reponse": "Chaque section organise un grand camp en juillet (1 à 2 semaines). Les enfants vivent en pleine nature, sous tentes, coupés des écrans. C'est le moment fort de l'année scoute !"
+    },
+    {
+      "question": "Mon enfant n'a jamais fait de scoutisme. Est-ce un problème ?",
+      "reponse": "Pas du tout ! Nos sections accueillent volontiers les débutants. Les animateurs veillent à l'intégration de chaque nouveau membre dans la bonne humeur."
+    },
+    {
+      "question": "Comment se déroule l'inscription ?",
+      "reponse": "Envoyez un e-mail à inscriptions67@stdom.be (pour les guides) ou inscriptions106@stdom.be (pour les scouts). Vous serez recontacté·e rapidement pour finaliser l'inscription."
+    },
+    {
+      "question": "Y a-t-il une cotisation annuelle ?",
+      "reponse": "Oui, une cotisation annuelle est demandée pour couvrir l'affiliation aux fédérations (assurance incluse), les frais de fonctionnement et une partie du matériel. Les montants, par unité et par section, sont détaillés sur la page Cotisations & assurances. Une attestation vous sera ensuite envoyée pour obtenir un remboursement auprès de votre mutuelle."
+    },
+    {
+      "question": "Mon enfant a des besoins spécifiques (allergie, régime, etc.). Comment le signaler ?",
+      "reponse": "Toutes ces informations peuvent être communiquées lors de l'inscription ou directement à l'équipe d'animateurs de la section. Nous veillons à l'adaptation pour chaque enfant."
+    },
+    {
+      "question": "Puis-je visiter les locaux avant d'inscrire mon enfant ?",
+      "reponse": "Absolument ! Contactez-nous pour convenir d'une visite lors d'une réunion. Votre enfant pourra aussi essayer une séance avant de s'engager."
+    }
+  ]
 }

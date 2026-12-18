@@ -146,7 +146,7 @@ Tous les éditeurs travaillent sur la même copie du site. Toutes les modificati
 | Unité → **Histoire** | Texte riche | `/unite` |
 | Unité → **Présence & engagement** | Texte riche | `/unite` |
 | Sections → **67ème / 106ème** | Description, contacts, staff, visuel, photos de chaque section | `/sections` et `/sections/<unité>/<section>` |
-| Pratique → **Inscriptions** | Case « ouvertes » + message d'information | `/pratique` |
+| Pratique → **Inscriptions** | Case « ouvertes », message d'information, étapes d'inscription et questions fréquentes | `/pratique` |
 | Pratique → **Grand camp / Uniformes** | Textes riches | `/pratique` |
 | Pratique → **Cotisations & assurances** | Tableau des cotisations par enfant : une ligne par poste (activités, assurance…), un montant par taille de fratrie (1 enfant, 2, 3 et +), total calculé automatiquement (montant vide = « À préciser ») ; textes cotisation, assurance et camp | `/pratique/cotisations` |
 | Documents → **Téléchargements** | PDF à télécharger (fiche santé, autorisations, outils…). Catégories *Fiche santé*, *Autorisations* et *Droit à l'image* : rubrique « Documents à remplir », dans la colonne de l'unité choisie | `/documents` |
@@ -182,6 +182,8 @@ Pour retirer un éditeur, supprimer son adresse de la même liste.
 - Case **cochée** : les boutons sont actifs
 - Le champ *message* s'affiche au-dessus des boutons (vide = aucun message)
 
+Le même écran contient les **étapes d'inscription** (numérotées automatiquement dans l'ordre de la liste) et les **questions fréquentes** de la page Pratique.
+
 Les pages de section ne proposent pas d'e-mail d'inscription : leur bouton « S'inscrire » renvoie vers cette page (`/pratique#inscription`), qui est la même pour toutes les sections.
 
 ### Publier une info flash
@@ -213,7 +215,7 @@ Pour la publicité d'une vente, renvoyer vers `https://stdom.be/services#ventes`
 
 ### Changer un texte « en dur » (hors Keystatic)
 
-Certains textes ne sont pas éditables via Keystatic car ils vivent directement dans le code des pages (`src/pages/*.astro`) : par exemple la FAQ et les étapes d'inscription dans `pratique.astro`, les projets de l'ASBL dans `asbl.astro`, ou les coordonnées du pied de page dans `Footer.astro`. Les modifier demande de toucher au code (voir [section 10](#10-développer-en-local)).
+Certains textes ne sont pas éditables via Keystatic car ils vivent directement dans le code des pages (`src/pages/*.astro`) : par exemple les projets de l'ASBL dans `asbl.astro`, ou les coordonnées du pied de page dans `Footer.astro`. Les modifier demande de toucher au code (voir [section 10](#10-développer-en-local)).
 
 ### Les contenus dépendant de la date ne se rafraîchissent qu'au déploiement
 
@@ -416,7 +418,7 @@ npm run dev
 │   │   ├── liens/           ·  liens utiles
 │   │   ├── pages/           ·  textes riches (histoire, présence, grand camp, cotisations, uniformes)
 │   │   ├── staffs.json      ·  staffs d'unité + conseil d'administration ASBL
-│   │   └── inscriptions.json·  état des inscriptions + message
+│   │   └── inscriptions.json·  état des inscriptions, message, étapes, FAQ
 │   │
 │   ├── lib/content.ts       ← Couche de lecture : transforme le contenu en données pour les pages
 │   ├── pages/               ← Une page = un fichier (l'URL suit le nom du fichier)
@@ -470,7 +472,7 @@ Constats faits lors de la rédaction de ce document, à traiter quand le temps l
 - **`public/.htaccess` est obsolète.** Il date de l'ancien hébergement Apache chez OVH et n'est pas utilisé par Vercel. Il peut être supprimé sans risque.
 - **`tsconfig.json` référence un alias `@data/*` → `src/data/*`**, dossier supprimé lors de la migration vers Keystatic. Sans effet, mais à nettoyer.
 - **`tsx`** figure dans les dépendances de développement : c'était utile pour la migration initiale des données, plus nécessaire.
-- **Textes en dur** (FAQ, étapes d'inscription, projets de l'ASBL, pied de page) : non éditables dans Keystatic. À migrer vers des collections si les non-développeurs doivent les maintenir.
+- **Textes en dur** (projets de l'ASBL, pied de page) : non éditables dans Keystatic. À migrer vers des collections si les non-développeurs doivent les maintenir.
 - **Rafraîchissement par date** : voir [l'avertissement](#les-contenus-dépendant-de-la-date-ne-se-rafraîchissent-quau-déploiement) ; un redéploiement planifié résoudrait le problème.
 - **Mises à jour de dépendances** : `npm audit` signale régulièrement des alertes. Sur un site statique leur impact est limité, mais prévoir une mise à jour annuelle (`npm update`, puis `npm run build`).
 - **Fonctionnalités reportées** (décision de 2026, volontairement hors périmètre) : **newsletter** et **vente/dons d'uniformes (e-shop)**.

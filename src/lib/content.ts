@@ -223,6 +223,8 @@ export async function getInscriptions() {
   return {
     open: entry?.open ?? false,
     message: clean(entry?.message?.trim()),
+    etapes: entry?.etapes ?? [],
+    faq: entry?.faq ?? [],
   };
 }
 
