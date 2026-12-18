@@ -11,8 +11,8 @@
       "description": "Écrivez à inscriptions67@stdom.be ou inscriptions106@stdom.be en précisant le prénom, l'âge et la section souhaitée."
     },
     {
-      "titre": "Rencontrer les chefs",
-      "description": "Les animateurs vous recontactent pour vous accueillir lors d'une réunion découverte."
+      "titre": "Être recontacté",
+      "description": "Le staff de la section vous recontacte pour confirmer l'inscription et répondre à vos questions. Certaines sections proposent aussi une rencontre avant le début de l'année."
     },
     {
       "titre": "Officialiser",
@@ -54,7 +54,7 @@
     },
     {
       "question": "Puis-je visiter les locaux avant d'inscrire mon enfant ?",
-      "reponse": "Absolument ! Contactez-nous pour convenir d'une visite lors d'une réunion. Votre enfant pourra aussi essayer une séance avant de s'engager."
+      "reponse": "Absolument ! Contactez-nous pour convenir d'une visite lors d'une réunion."
     }
   ]
 }
